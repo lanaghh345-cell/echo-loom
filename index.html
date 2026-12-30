@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#090a12" />
+    <meta name="description" content="Echo Loom — puzzle pola harian yang unik." />
+    <title>Echo Loom</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090a12'/%3E%3Cpath d='M32 8l8 16-8 16-8-16 8-16Zm0 48-8-16 8-16 8 16-8 16ZM8 32l16-8 16 8-16 8-16-8Zm48 0-16-8-16 8 16 8 16-8Z' fill='%23c7ff6b'/%3E%3C/svg%3E" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+    <main class="app-shell">
+      <header class="topbar">
+        <button class="brand" id="homeButton" type="button" aria-label="Buka menu utama">
+          <span class="brand-mark" aria-hidden="true">
+            <i></i><i></i><i></i><i></i>
+          </span>
+          <span>ECHO <b>LOOM</b></span>
+        </button>
+        <div class="top-actions">
+          <button class="icon-button" id="soundButton" type="button" aria-label="Matikan suara" title="Suara">
+            <svg class="sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5l4.5 4V5Zm4.5 3.5a5 5 0 0 1 0 7M18 6a8 8 0 0 1 0 12"/></svg>
+          </button>
+          <button class="icon-button" id="helpButton" type="button" aria-label="Cara bermain" title="Cara bermain">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.3 2.3 0 1 1 3.1 2.2c-.9.4-.9 1.1-.9 1.8M12 16.8v.2"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="game-view" id="gameView">
+        <div class="challenge-head">
+          <div>
+            <p class="eyebrow" id="modeLabel">TANTANGAN HARIAN</p>
+            <h1 id="challengeTitle">Salin pola cahaya</h1>
+          </div>
+          <div class="stat-row" aria-label="Status permainan">
+            <div class="stat">
+              <span>LANGKAH</span>
+              <strong id="moveCount">0 / 18</strong>
+            </div>
+            <div class="stat stat-accent">
+              <span>RENTETAN</span>
+              <strong id="streakCount">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-layout">
+          <section class="loom-panel" aria-label="Paparan permainan">
+            <div class="panel-heading">
+              <span>BENANGMU</span>
+              <span class="live-dot"><i></i> Tersambung</span>
+            </div>
+            <div class="board-wrap">
+              <div class="board" id="playerBoard" role="grid" aria-label="Paparan permainan 5 kali 5"></div>
+              <div class="echo-rings" id="echoRings" aria-hidden="true"></div>
+            </div>
+          </section>
+
+          <aside class="target-panel" aria-label="Pola sasaran">
+            <div class="panel-heading">
+              <span>BAYANGAN SASARAN</span>
+              <span id="matchPercent">0%</span>
+            </div>
+            <div class="target-frame">
+              <div class="board target-board" id="targetBoard" role="img" aria-label="Pola yang harus ditiru"></div>
+              <div class="scan-line" aria-hidden="true"></div>
+            </div>
+            <p class="hint" id="hintText">Sentuh satu simpul untuk menenunnya.</p>
+          </aside>
+        </div>
+
+        <div class="control-bar">
+          <button class="control-button" id="undoButton" type="button" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4 12l5 5M5 12h8a6 6 0 0 1 6 6"/></svg>
+            <span>Urungkan</span>
+          </button>
+          <button class="control-button primary" id="newGameButton" type="button">
+            <span id="newGameText">Tantangan baru</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="menu-view hidden" id="menuView" aria-label="Menu utama">
+        <div class="menu-card">
+          <p class="eyebrow">ECHO LOOM</p>
+          <h2>Tenun pola.<br><em>Bentuk gema.</em></h2>
+          <p class="menu-copy">Setiap sentuhan memutar pola lintasnya. Cocokkan bayangan sebelum langkah habis.</p>
+          <button class="play-button" id="dailyButton" type="button">
+            <span>MAIN HARI INI</span>
+            <small id="dailyStatus">Tantangan baru tersedia</small>
+          </button>
+          <button class="practice-button" id="practiceButton" type="button">Mode latihan <span>→</span></button>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="modal" id="helpModal">
+      <button class="modal-close" id="closeHelp" type="button" aria-label="Tutup">×</button>
+      <p class="eyebrow">CARA BERMAIN</p>
+      <h2>Temukan gema yang tepat</h2>
+      <div class="tutorial-grid">
+        <div class="tutorial-example">
+          <div class="mini-board" aria-hidden="true">
+            <i></i><i class="on"></i><i></i><i></i><i></i>
+          </div>
+        </div>
+        <p><strong>Pilih satu simpul</strong><br>Simpul dan empat tetangganya akan membalik cahaya.</p>
+        <div class="tutorial-example">
+          <div class="mini-board cross" aria-hidden="true">
+            <i></i><i class="on"></i><i></i><i></i><i></i>
+          </div>
+        </div>
+        <p><strong>Cocokkan bayangan</strong><br>Ubah semua benangmu sampai mirip sasaran.</p>
+      </div>
+      <button class="modal-action" id="gotItButton" type="button">Mengerti</button>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="celebration" id="celebration" aria-hidden="true"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

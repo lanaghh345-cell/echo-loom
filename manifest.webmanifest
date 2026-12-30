@@ -1,0 +1,10 @@
+{
+  "name": "Echo Loom",
+  "short_name": "Echo Loom",
+  "description": "Puzzle pola harian yang unik.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090a12",
+  "theme_color": "#090a12",
+  "icons": []
+}
